@@ -14,7 +14,7 @@ const TOOLS = [["Canva",1],["CapCut",1],["Photoshop",1],["Premiere Pro",1],["Met
 /* Add a project = add one line. cat: Marketing | Video | Design | Web. Set sample:0 and a link when it's real. */
 const PROJECTS = [
  {t:"Sri Sai Herbals: Brand Logo",cat:"Design",d:"Logo design for an Ayurvedic herbal brand, built around a lotus, hibiscus and leaf motif in green and gold.",tools:["Brand Identity","Logo Design"],sample:0,img:"sri-sai-herbals-logo.webp",note:"Client project · Logo only",g:"#15803d,#c9a24b",link:""},
- {t:"AMS Office Website",cat:"Web",d:"Live website built and deployed on Vercel.",tools:["Web Development","Vercel"],sample:0,g:"#2563ff,#0b1220",link:"https://ams.vercel.app"}];
+ {t:"A. Mahendran Auditor Office: Website",cat:"Web",d:"Business website for A. Mahendran Auditor Office, a tax consultancy in Kavindapadi, Erode. Covers GST, ITR, TDS and accounting services, with a due-dates calendar, English and Tamil versions, and WhatsApp enquiry.",tools:["Business Website","Responsive Design"],sample:0,img:"https://amsoffice.vercel.app/logo.webp",note:"",g:"#2563ff,#0b1220",link:"https://amsoffice.vercel.app"}];
 /* Testimonials: paste the client's REAL words in q:"..." . Entries with empty q stay hidden. */
 const TESTIMONIALS = [
  {q:"The work was completely satisfied and it meets my expectations",n:"Sri Sai Herbals",r:"Owner · Logo design project",img:"sri-sai-herbals-logo.webp"}];
