@@ -8,19 +8,26 @@
         "Brand Identity",
         "Logo Design"
       ],
-      "sample": false,
-      "img": "sri-sai-herbals-logo.webp",
       "note": "Client project · Logo only",
-      "g": "#15803d,#c9a24b",
-      "link": ""
+      "sample": false,
+      "g": "#15803d,#c9a24b"
+    },
+    {
+      "t": "A.Mahendran Auditor Office Website",
+      "cat": "Shopify",
+      "d": "A.Mahendran Auditor Office Website is a professional and user-friendly website developed to provide information about auditing, accounting, taxation, GST services, and financial consultancy. The website helps clients easily explore the services offered by the auditor's office, understand business and tax-related services, and get in touch for professional assistance. It is designed with a clean interface, responsive layout, and easy navigation to provide a smooth user experience across desktop and mobile devices.",
+      "tools": [
+        "HTML, CSS, JavaScript, GitHub, Vercel, "
+      ],
+      "link": "AMSOFFICE.VERCEL.APP",
+      "sample": false
     }
   ],
   "testimonials": [
     {
       "q": "The work was completely satisfied and it meets my expectations",
       "n": "Sri Sai Herbals",
-      "r": "Owner · Logo design project",
-      "img": "sri-sai-herbals-logo.webp"
+      "r": "Owner · Logo design project"
     }
   ],
   "wip": [
@@ -35,7 +42,7 @@
       "d": "Campaign and social media projects are in progress. Case studies coming soon."
     },
     {
-      "cat": "Web",
+      "cat": "Shopify",
       "t": "Web Development Work",
       "d": "Website builds and landing pages are in progress. Live links coming soon."
     }
