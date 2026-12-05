@@ -36,6 +36,6 @@ content:
         type: object
         list: true
         fields:
-          - { name: cat, label: Category, type: select, options: { values: [Marketing, Video, Design, Shopify] } }
+          - { name: cat, label: Category, type: select, options: { values: [Marketing, Video, Design, web] } }
           - { name: t, label: Title, type: string }
           - { name: d, label: Description, type: text }
