@@ -4,7 +4,10 @@
       "t": "Sri Sai Herbals: Brand Logo",
       "cat": "Design",
       "d": "Logo design for an Ayurvedic herbal brand, built around a lotus, hibiscus and leaf motif in green and gold.",
-      "tools": ["Brand Identity", "Logo Design"],
+      "tools": [
+        "Brand Identity",
+        "Logo Design"
+      ],
       "sample": false,
       "img": "/images/sri-sai-herbals-logo.webp",
       "note": "Client project · Logo only",
@@ -16,7 +19,10 @@
       "t": "A. Mahendran Auditor Office: Website",
       "cat": "Web",
       "d": "Business website for A. Mahendran Auditor Office, a tax consultancy in Kavindapadi, Erode. Covers GST, ITR, TDS and accounting services, with a due-dates calendar, English and Tamil versions, and WhatsApp enquiry.",
-      "tools": ["Business Website", "Responsive Design"],
+      "tools": [
+        "Business Website",
+        "Responsive Design"
+      ],
       "sample": false,
       "img": "",
       "note": "",
@@ -49,22 +55,39 @@
     {
       "t": "Digital Marketing",
       "p": "2,999 / month",
-      "inc": ["Content plan and calendar", "Social media management", "Meta Ads setup", "Performance reporting"]
+      "inc": [
+        "Content plan and calendar",
+        "Social media management",
+        "Meta Ads setup",
+        "Performance reporting"
+      ]
     },
     {
       "t": "Video Editing",
       "p": "299 / reel",
-      "inc": ["Reels and YouTube Shorts", "Captions and subtitles", "Color correction and audio cleanup"]
+      "inc": [
+        "Reels and YouTube Shorts",
+        "Captions and subtitles",
+        "Color correction and audio cleanup"
+      ]
     },
     {
       "t": "Graphic Design",
       "p": "149 / post",
-      "inc": ["Posts, posters and banners", "Logo and basic brand identity", "Thumbnails and flyers"]
+      "inc": [
+        "Posts, posters and banners",
+        "Logo and basic brand identity",
+        "Thumbnails and flyers"
+      ]
     },
     {
       "t": "Web Development",
       "p": "2,999 / website",
-      "inc": ["Business and portfolio websites", "Landing pages", "Responsive design and basic SEO"]
+      "inc": [
+        "Business and portfolio websites",
+        "Landing pages",
+        "Responsive design and basic SEO"
+      ]
     }
   ],
   "settings": {
@@ -73,4 +96,4 @@
     "instagram": "https://instagram.com/Sanjuu_CreovX",
     "linkedin": ""
   }
-
+}
