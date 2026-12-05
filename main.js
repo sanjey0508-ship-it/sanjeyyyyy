@@ -1,9 +1,9 @@
 /* ===== EDIT YOUR CONTENT HERE ===== */
-const CONTACT_EMAIL = "sanjey0508@gmail.com"; // enquiries are delivered to this inbox
+let CONTACT_EMAIL = "sanjey0508@gmail.com"; // enquiries are delivered to this inbox
 /* Social + chat. WHATSAPP = country code + number, digits only (e.g. "919876543210"). Leave "" to hide. */
-const WHATSAPP = "919361381605";
-const INSTAGRAM = "https://instagram.com/Sanjuu_CreovX"; // full link, e.g. "https://instagram.com/yourname"
-const LINKEDIN = "";  // full link
+let WHATSAPP = "919361381605";
+let INSTAGRAM = "https://instagram.com/Sanjuu_CreovX"; // full link, e.g. "https://instagram.com/yourname"
+let LINKEDIN = "";  // full link
 const SERVICES = [
  {i:"📣",t:"Digital Marketing",d:"Helping brands improve their online presence through social media, content strategy, SEO, paid advertising, and digital growth activities.",l:["Social Media Marketing","Content Strategy","Social Media Management","SEO Basics","Meta Ads","Google Ads Basics","Content Planning","Marketing Analytics"],c:"Explore Digital Marketing",f:"Marketing"},
  {i:"🎬",t:"Video Editing",d:"Creating engaging short-form and social media videos designed to capture attention and communicate clearly.",l:["Instagram Reels","YouTube Shorts","Promotional Videos","Social Media Videos","Basic Motion Graphics","Captions & Subtitles","Transitions","Color Correction","Audio Enhancement"],c:"View Video Work",f:"Video"},
@@ -12,26 +12,37 @@ const SERVICES = [
 const SKILLS = {Marketing:["Social Media Marketing","SEO","Meta Ads","Content Strategy","Analytics"],Video:["Short-form Editing","Reels","YouTube Shorts","Captions","Basic Motion Graphics"],Design:["Graphic Design","Social Media Design","Posters","Thumbnails","Branding Basics"],Web:["Website Building","Responsive Design","HTML / CSS / JS","Landing Pages","Basic SEO"]};
 const TOOLS = [["Canva",1],["CapCut",1],["Photoshop",1],["Premiere Pro",1],["Meta Ads Manager",1],["Google Analytics",1],["HTML / CSS / JS",1],["GitHub",1],["Vercel",1],["Figma",1],["ChatGPT / AI tools",1]]; // set 0 to hide a tool
 /* Add a project = add one line. cat: Marketing | Video | Design | Web. Set sample:0 and a link when it's real. */
-const PROJECTS = [
+let PROJECTS = [
  {t:"Sri Sai Herbals: Brand Logo",cat:"Design",d:"Logo design for an Ayurvedic herbal brand, built around a lotus, hibiscus and leaf motif in green and gold.",tools:["Brand Identity","Logo Design"],sample:0,img:"sri-sai-herbals-logo.webp",note:"Client project · Logo only",g:"#15803d,#c9a24b",link:""},
  {t:"A. Mahendran Auditor Office: Website",cat:"Web",d:"Business website for A. Mahendran Auditor Office, a tax consultancy in Kavindapadi, Erode. Covers GST, ITR, TDS and accounting services, with a due-dates calendar, English and Tamil versions, and WhatsApp enquiry.",tools:["Business Website","Responsive Design"],sample:0,img:"https://amsoffice.vercel.app/logo.webp",note:"",g:"#2563ff,#0b1220",link:"https://amsoffice.vercel.app"}];
 /* Testimonials: paste the client's REAL words in q:"..." . Entries with empty q stay hidden. */
-const TESTIMONIALS = [
+let TESTIMONIALS = [
  {q:"The work was completely satisfied and it meets my expectations",n:"Sri Sai Herbals",r:"Owner · Logo design project",img:"sri-sai-herbals-logo.webp"}];
 /* In-progress placeholders (no fake projects). Delete a line when real work for that category is added. */
-const WIP = [
+let WIP = [
  {cat:"Video",t:"Video Editing Work",d:"Reels, Shorts and promo edits are in progress. New work will be added here soon."},
  {cat:"Marketing",t:"Digital Marketing Work",d:"Campaign and social media projects are in progress. Case studies coming soon."}];
 const STEPS = [["Discover","Understand the client's business, audience, goals, and requirements."],["Plan","Develop the creative direction, strategy, and project plan."],["Create","Design, edit, develop, or execute the required solution."],["Refine","Review the work and make improvements based on feedback."],["Deliver","Deliver the final project in the required format."]];
 const WHY = [["Creative + Technical","Combining design, marketing, editing, and development skills."],["Client-Focused","Understanding the objective before creating the solution."],["Continuous Learning","Constantly improving skills and exploring new digital tools."],["Flexible","Able to work across different digital requirements."]];
 const WHO = ["Small Businesses","Startups","Personal Brands","Content Creators","E-commerce Businesses","Local Businesses","Student Entrepreneurs","Online Brands"];
 /* Pricing (shown inside each service card): set p to a number/text (e.g. "2,000") to show "Starting from ₹2,000". Leave p:"" to hide the price. */
-const PRICING = [
+let PRICING = [
  {t:"Digital Marketing",p:"2,999 / month",inc:["Content plan and calendar","Social media management","Meta Ads setup","Performance reporting"]},
  {t:"Video Editing",p:"299 / reel",inc:["Reels and YouTube Shorts","Captions and subtitles","Color correction and audio cleanup"]},
  {t:"Graphic Design",p:"149 / post",inc:["Posts, posters and banners","Logo and basic brand identity","Thumbnails and flyers"]},
  {t:"Web Development",p:"2,999 / website",inc:["Business and portfolio websites","Landing pages","Responsive design and basic SEO"]}];
 /* ================================== */
+/* ===== CMS DATA (edited in Pages CMS) =====
+   Content now lives in /data/*.json. The lists above are only a fallback if those files can't load. */
+const loadJSON=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500);try{const r=await fetch(u,{signal:c.signal,cache:"no-cache"});if(!r.ok)throw 0;return await r.json()}catch(e){return null}finally{clearTimeout(t)}};
+const loadData=async()=>{
+ const [p,t,pr,st]=await Promise.all([loadJSON("data/projects.json"),loadJSON("data/testimonials.json"),loadJSON("data/pricing.json"),loadJSON("data/settings.json")]);
+ if(p){if(Array.isArray(p.projects))PROJECTS=p.projects;if(Array.isArray(p.wip))WIP=p.wip}
+ if(t&&Array.isArray(t.testimonials))TESTIMONIALS=t.testimonials;
+ if(pr&&Array.isArray(pr.pricing))PRICING=pr.pricing;
+ if(st){if(typeof st.email==="string"&&st.email)CONTACT_EMAIL=st.email;if(typeof st.whatsapp==="string")WHATSAPP=st.whatsapp;if(typeof st.instagram==="string")INSTAGRAM=st.instagram;if(typeof st.linkedin==="string")LINKEDIN=st.linkedin}
+};
+const boot=()=>{
 const $=s=>document.querySelector(s);
 const tabs=(el,items,fn,first)=>{el.innerHTML=items.map(x=>`<button class="tab${x===first?" on":""}" data-k="${x}">${x}</button>`).join("");el.onclick=e=>{const b=e.target.closest(".tab");if(!b)return;el.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t===b));fn(b.dataset.k)}};
 if($("#svc"))$("#svc").innerHTML=SERVICES.map(s=>`<article class="card"><div class="ico">${s.i}</div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x.replace(/&/g,"&amp;")}</li>`).join("")}</ul><div class="cf"><a class="more" href="portfolio.html?f=${s.f}" data-f="${s.f}">${s.c} →</a>${(x=>x&&x.p?`<span class="pr">From <b>₹${x.p}</b></span>`:"")(PRICING.find(p=>p.t===s.t))}</div></article>`).join("");
@@ -39,15 +50,15 @@ const showSk=k=>$("#sk").innerHTML=`<div class="card"><h3>${k}</h3><div class="c
 if($("#stabs")){tabs($("#stabs"),Object.keys(SKILLS),showSk,"Marketing");showSk("Marketing")}
 const qs=new URLSearchParams(location.search).get("s");if(qs&&$("#form")&&$("#form").service)[...$("#form").service.options].forEach(o=>{if(o.value===qs||o.text===qs)o.selected=true});
 if($("#tools"))$("#tools").innerHTML=TOOLS.filter(t=>t[1]).map(t=>`<span>${t[0]}</span>`).join("");
-if($("#proj"))$("#proj").innerHTML=PROJECTS.concat(WIP.map(w=>({...w,wip:1}))).map(p=>p.wip?`<article class="card proj wip" data-c="${p.cat}"><div class="th">⏳ In Progress</div><small>${p.cat}</small><h3 style="font-size:19px;margin:6px 0">${p.t}</h3><p>${p.d}</p></article>`:`<article class="card proj${p.wip?" wip":""}" data-c="${p.cat}">${p.img?`<div class="th img"><img src="${p.img}" alt="${p.t}" loading="lazy"></div>`:`<div class="th" style="background:linear-gradient(135deg,${p.g})">${p.cat}</div>`}<small>${p.cat}</small>${p.sample?'<span class="badge">Sample</span>':""}<h3 style="font-size:19px;margin:6px 0">${p.t}</h3><p>${p.d}</p><div class="chips" style="margin:0 0 14px">${p.tools.map(x=>`<span>${x}</span>`).join("")}</div>${p.link?`<a class="more" href="${p.link}" target="_blank" rel="noopener">View Project →</a>`:`<span class="more" style="opacity:.6">${p.note||"Case study coming soon"}</span>`}</article>`).join("");
+if($("#proj"))$("#proj").innerHTML=PROJECTS.concat(WIP.map(w=>({...w,wip:1}))).map(p=>p.wip?`<article class="card proj wip" data-c="${p.cat}"><div class="th">⏳ In Progress</div><small>${p.cat}</small><h3 style="font-size:19px;margin:6px 0">${p.t}</h3><p>${p.d}</p></article>`:`<article class="card proj${p.wip?" wip":""}" data-c="${p.cat}">${p.img?`<div class="th img"><img src="${p.img}" alt="${p.t}" loading="lazy"></div>`:`<div class="th" style="background:linear-gradient(135deg,${p.g||"#2563ff,#0b1220"})">${p.cat}</div>`}<small>${p.cat}</small>${p.sample?'<span class="badge">Sample</span>':""}<h3 style="font-size:19px;margin:6px 0">${p.t}</h3><p>${p.d}</p><div class="chips" style="margin:0 0 14px">${(p.tools||[]).map(x=>`<span>${x}</span>`).join("")}</div>${p.link?`<a class="more" href="${p.link}" target="_blank" rel="noopener">View Project →</a>`:`<span class="more" style="opacity:.6">${p.note||"Case study coming soon"}</span>`}</article>`).join("");
 const filt=k=>document.querySelectorAll(".proj").forEach(c=>c.classList.toggle("hide",k!=="All"&&c.dataset.c!==k));
 if($("#ftabs")){tabs($("#ftabs"),["All","Marketing","Video","Design","Web"],filt,"All");const qf=new URLSearchParams(location.search).get("f");if(qf){const qb=[...document.querySelectorAll("#ftabs .tab")].find(t=>t.dataset.k===qf);qb&&qb.click()}}
 document.querySelectorAll("[data-f]").forEach(a=>a.addEventListener("click",()=>{const b=[...document.querySelectorAll("#ftabs .tab")].find(t=>t.dataset.k===a.dataset.f);b&&b.click()}));
-if($("#testi")){const T=TESTIMONIALS.filter(x=>x.q.trim());if(T.length){$("#testimonials").style.display="";$("#testi").innerHTML=T.map(x=>`<figure class="card tq"><blockquote>“${x.q}”</blockquote><figcaption>${x.img?`<img src="${x.img}" alt="${x.n} logo">`:""}<span><b>${x.n}</b><small>${x.r}</small></span></figcaption></figure>`).join("")}}
+if($("#testi")){const T=TESTIMONIALS.filter(x=>(x.q||"").trim());if(T.length){$("#testimonials").style.display="";$("#testi").innerHTML=T.map(x=>`<figure class="card tq"><blockquote>“${x.q}”</blockquote><figcaption>${x.img?`<img src="${x.img}" alt="${x.n} logo">`:""}<span><b>${x.n}</b><small>${x.r}</small></span></figcaption></figure>`).join("")}}
 if($("#steps"))$("#steps").innerHTML=STEPS.map(s=>`<div class="card step"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
 if($("#why"))$("#why").innerHTML=WHY.map(w=>`<div class="card"><h3 style="font-size:19px">${w[0]}</h3><p>${w[1]}</p></div>`).join("");
 if($("#who"))$("#who").innerHTML=WHO.map(w=>`<span>${w}</span>`).join("");
-const wa=WHATSAPP.replace(/\D/g,""),waUrl=wa?`https://wa.me/${wa}?text=${encodeURIComponent("Hi Sanjey, I'd like to discuss a project.")}`:"";
+const wa=(WHATSAPP||"").replace(/\D/g,""),waUrl=wa?`https://wa.me/${wa}?text=${encodeURIComponent("Hi Sanjey, I'd like to discuss a project.")}`:"";
 const soc=[["WhatsApp",waUrl],["Instagram",INSTAGRAM],["LinkedIn",LINKEDIN],["Email","mailto:"+CONTACT_EMAIL]].filter(x=>x[1]);
 const ft=document.querySelector("footer .wrap");if(ft)ft.insertAdjacentHTML("beforeend",`<div class="fl soc" style="flex-basis:100%">${soc.map(x=>`<a href="${x[1]}"${x[1].startsWith("http")?' target="_blank" rel="noopener"':""}>${x[0]}</a>`).join("")}</div>`);
 if(waUrl)document.body.insertAdjacentHTML("beforeend",`<a class="wa" href="${waUrl}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬 Chat on WhatsApp</a>`);
@@ -79,3 +90,5 @@ if($("#form"))$("#form").onsubmit=async e=>{e.preventDefault();const f=e.target,
   location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Project enquiry: "+data.service)}&body=${encodeURIComponent(body)}`
  }finally{btn.disabled=false}
 };
+};
+loadData().then(boot,boot);

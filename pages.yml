@@ -1,0 +1,90 @@
+# Pages CMS config. In GitHub, save this file in the repo ROOT with the name:  .pages.yml
+media:
+  input: images
+  output: /images
+  categories: [image]
+
+content:
+  - name: projects
+    label: Portfolio Projects
+    type: file
+    path: data/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: t, label: "Title", type: string, required: true }
+          - name: cat
+            label: Category
+            type: select
+            required: true
+            options:
+              values: [Marketing, Video, Design, Web]
+          - { name: d, label: "Description", type: text }
+          - { name: tools, label: "Tags (e.g. Logo Design)", type: string, list: true }
+          - { name: img, label: "Cover image", type: image }
+          - { name: link, label: "Project link (leave empty if none)", type: string }
+          - { name: note, label: "Note when no link (e.g. Client project)", type: string }
+          - { name: sample, label: "Mark as Sample", type: boolean }
+          - { name: g, label: "Fallback gradient colours (e.g. #15803d,#c9a24b)", type: string }
+      - name: wip
+        label: In-progress placeholders
+        type: object
+        list: true
+        fields:
+          - name: cat
+            label: Category
+            type: select
+            options:
+              values: [Marketing, Video, Design, Web]
+          - { name: t, label: "Title", type: string }
+          - { name: d, label: "Description", type: text }
+
+  - name: testimonials
+    label: Client Words
+    type: file
+    path: data/testimonials.json
+    format: json
+    fields:
+      - name: testimonials
+        label: Testimonials
+        type: object
+        list: true
+        fields:
+          - { name: q, label: "Client's words", type: text }
+          - { name: n, label: "Client / Brand name", type: string }
+          - { name: r, label: "Role / Project", type: string }
+          - { name: img, label: "Logo or photo", type: image }
+
+  - name: pricing
+    label: Pricing
+    type: file
+    path: data/pricing.json
+    format: json
+    fields:
+      - name: pricing
+        label: Services pricing
+        type: object
+        list: true
+        fields:
+          - name: t
+            label: Service (must match exactly)
+            type: select
+            options:
+              values: [Digital Marketing, Video Editing, Graphic Design, Web Development]
+          - { name: p, label: "Starting price (e.g. 299 / reel)", type: string }
+          - { name: inc, label: "Included items", type: string, list: true }
+
+  - name: settings
+    label: Contact & Social
+    type: file
+    path: data/settings.json
+    format: json
+    fields:
+      - { name: email, label: "Enquiry email", type: string }
+      - { name: whatsapp, label: "WhatsApp (country code + number, digits only)", type: string }
+      - { name: instagram, label: "Instagram link", type: string }
+      - { name: linkedin, label: "LinkedIn link", type: string }

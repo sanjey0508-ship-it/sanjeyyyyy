@@ -1,0 +1,41 @@
+{
+  "pricing": [
+    {
+      "t": "Digital Marketing",
+      "p": "2,999 / month",
+      "inc": [
+        "Content plan and calendar",
+        "Social media management",
+        "Meta Ads setup",
+        "Performance reporting"
+      ]
+    },
+    {
+      "t": "Video Editing",
+      "p": "299 / reel",
+      "inc": [
+        "Reels and YouTube Shorts",
+        "Captions and subtitles",
+        "Color correction and audio cleanup"
+      ]
+    },
+    {
+      "t": "Graphic Design",
+      "p": "149 / post",
+      "inc": [
+        "Posts, posters and banners",
+        "Logo and basic brand identity",
+        "Thumbnails and flyers"
+      ]
+    },
+    {
+      "t": "Web Development",
+      "p": "2,999 / website",
+      "inc": [
+        "Business and portfolio websites",
+        "Landing pages",
+        "Responsive design and basic SEO"
+      ]
+    }
+  ]
+}

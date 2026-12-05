@@ -1,0 +1,44 @@
+{
+  "projects": [
+    {
+      "t": "Sri Sai Herbals: Brand Logo",
+      "cat": "Design",
+      "d": "Logo design for an Ayurvedic herbal brand, built around a lotus, hibiscus and leaf motif in green and gold.",
+      "tools": [
+        "Brand Identity",
+        "Logo Design"
+      ],
+      "sample": false,
+      "img": "sri-sai-herbals-logo.webp",
+      "note": "Client project · Logo only",
+      "g": "#15803d,#c9a24b",
+      "link": ""
+    },
+    {
+      "t": "A. Mahendran Auditor Office: Website",
+      "cat": "Web",
+      "d": "Business website for A. Mahendran Auditor Office, a tax consultancy in Kavindapadi, Erode. Covers GST, ITR, TDS and accounting services, with a due-dates calendar, English and Tamil versions, and WhatsApp enquiry.",
+      "tools": [
+        "Business Website",
+        "Responsive Design"
+      ],
+      "sample": false,
+      "img": "https://amsoffice.vercel.app/logo.webp",
+      "note": "",
+      "g": "#2563ff,#0b1220",
+      "link": "https://amsoffice.vercel.app"
+    }
+  ],
+  "wip": [
+    {
+      "cat": "Video",
+      "t": "Video Editing Work",
+      "d": "Reels, Shorts and promo edits are in progress. New work will be added here soon."
+    },
+    {
+      "cat": "Marketing",
+      "t": "Digital Marketing Work",
+      "d": "Campaign and social media projects are in progress. Case studies coming soon."
+    }
+  ]
+}
