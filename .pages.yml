@@ -14,7 +14,7 @@ content:
         list: true
         fields:
           - { name: t, label: Title, type: string }
-          - { name: cat, label: Category, type: select, options: { values: [Marketing, Video, Design, Shopify] } }
+          - { name: cat, label: Category, type: select, options: { values: [Marketing, Video, Design, Web] } }
           - { name: d, label: Description, type: text }
           - { name: tools, label: Tags / Tools, type: string, list: true }
           - { name: img, label: Image, type: image }
