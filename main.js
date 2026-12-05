@@ -33,13 +33,15 @@ let PRICING = [
  {t:"Web Development",p:"2,999 / website",inc:["Business and portfolio websites","Landing pages","Responsive design and basic SEO"]}];
 /* ================================== */
 /* ===== CMS DATA (edited in Pages CMS) =====
-   Content now lives in /data/*.json. The lists above are only a fallback if those files can't load. */
+   Content now lives in /data/content.json. The lists above are only a fallback if those files can't load. */
 const loadJSON=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500);try{const r=await fetch(u,{signal:c.signal,cache:"no-cache"});if(!r.ok)throw 0;return await r.json()}catch(e){return null}finally{clearTimeout(t)}};
 const loadData=async()=>{
- const [p,t,pr,st]=await Promise.all([loadJSON("data/projects.json"),loadJSON("data/testimonials.json"),loadJSON("data/pricing.json"),loadJSON("data/settings.json")]);
- if(p){if(Array.isArray(p.projects))PROJECTS=p.projects;if(Array.isArray(p.wip))WIP=p.wip}
- if(t&&Array.isArray(t.testimonials))TESTIMONIALS=t.testimonials;
- if(pr&&Array.isArray(pr.pricing))PRICING=pr.pricing;
+ const c=await loadJSON("data/content.json");if(!c)return;
+ if(Array.isArray(c.projects))PROJECTS=c.projects;
+ if(Array.isArray(c.wip))WIP=c.wip;
+ if(Array.isArray(c.testimonials))TESTIMONIALS=c.testimonials;
+ if(Array.isArray(c.pricing))PRICING=c.pricing;
+ const st=c.settings;
  if(st){if(typeof st.email==="string"&&st.email)CONTACT_EMAIL=st.email;if(typeof st.whatsapp==="string")WHATSAPP=st.whatsapp;if(typeof st.instagram==="string")INSTAGRAM=st.instagram;if(typeof st.linkedin==="string")LINKEDIN=st.linkedin}
 };
 const boot=()=>{

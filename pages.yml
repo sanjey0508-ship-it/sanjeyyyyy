@@ -1,56 +1,49 @@
-# Pages CMS config. In GitHub, save this file in the repo ROOT with the name:  .pages.yml
+# Pages CMS config. Save in the repo ROOT as  .pages.yml  (replace the old one completely)
 media:
   input: images
   output: /images
   categories: [image]
 
 content:
-  - name: projects
-    label: Portfolio Projects
+  - name: site
+    label: "Website Content"
     type: file
-    path: data/projects.json
+    path: data/content.json
     format: json
     fields:
       - name: projects
-        label: Projects
+        label: "Projects (Portfolio page)"
         type: object
         list: true
         fields:
           - { name: t, label: "Title", type: string, required: true }
           - name: cat
-            label: Category
+            label: "Category"
             type: select
             required: true
             options:
               values: [Marketing, Video, Design, Web]
           - { name: d, label: "Description", type: text }
-          - { name: tools, label: "Tags (e.g. Logo Design)", type: string, list: true }
+          - { name: tools, label: "Tags / Tools", type: string, list: true }
           - { name: img, label: "Cover image", type: image }
           - { name: link, label: "Project link (leave empty if none)", type: string }
           - { name: note, label: "Note when no link (e.g. Client project)", type: string }
           - { name: sample, label: "Mark as Sample", type: boolean }
-          - { name: g, label: "Fallback gradient colours (e.g. #15803d,#c9a24b)", type: string }
+          - { name: g, label: "Fallback gradient (e.g. #15803d,#c9a24b)", type: string }
       - name: wip
-        label: In-progress placeholders
+        label: "In-progress placeholders"
         type: object
         list: true
         fields:
           - name: cat
-            label: Category
+            label: "Category"
             type: select
             options:
               values: [Marketing, Video, Design, Web]
           - { name: t, label: "Title", type: string }
           - { name: d, label: "Description", type: text }
-
-  - name: testimonials
-    label: Client Words
-    type: file
-    path: data/testimonials.json
-    format: json
-    fields:
       - name: testimonials
-        label: Testimonials
+        label: "Client Words"
         type: object
         list: true
         fields:
@@ -58,33 +51,23 @@ content:
           - { name: n, label: "Client / Brand name", type: string }
           - { name: r, label: "Role / Project", type: string }
           - { name: img, label: "Logo or photo", type: image }
-
-  - name: pricing
-    label: Pricing
-    type: file
-    path: data/pricing.json
-    format: json
-    fields:
       - name: pricing
-        label: Services pricing
+        label: "Pricing (Services page)"
         type: object
         list: true
         fields:
           - name: t
-            label: Service (must match exactly)
+            label: "Service"
             type: select
             options:
               values: [Digital Marketing, Video Editing, Graphic Design, Web Development]
           - { name: p, label: "Starting price (e.g. 299 / reel)", type: string }
           - { name: inc, label: "Included items", type: string, list: true }
-
-  - name: settings
-    label: Contact & Social
-    type: file
-    path: data/settings.json
-    format: json
-    fields:
-      - { name: email, label: "Enquiry email", type: string }
-      - { name: whatsapp, label: "WhatsApp (country code + number, digits only)", type: string }
-      - { name: instagram, label: "Instagram link", type: string }
-      - { name: linkedin, label: "LinkedIn link", type: string }
+      - name: settings
+        label: "Contact & Social"
+        type: object
+        fields:
+          - { name: email, label: "Enquiry email", type: string }
+          - { name: whatsapp, label: "WhatsApp (country code + number, digits only)", type: string }
+          - { name: instagram, label: "Instagram link", type: string }
+          - { name: linkedin, label: "LinkedIn link", type: string }

@@ -8,26 +8,25 @@
         "Brand Identity",
         "Logo Design"
       ],
-      "note": "Client project · Logo only",
       "sample": false,
-      "g": "#15803d,#c9a24b"
+      "img": "sri-sai-herbals-logo.webp",
+      "note": "Client project · Logo only",
+      "g": "#15803d,#c9a24b",
+      "link": ""
     },
     {
-      "t": "A.Mahendran Auditor Office Website",
-      "cat": "Shopify",
-      "d": "A.Mahendran Auditor Office Website is a professional and user-friendly website developed to provide information about auditing, accounting, taxation, GST services, and financial consultancy. The website helps clients easily explore the services offered by the auditor's office, understand business and tax-related services, and get in touch for professional assistance. It is designed with a clean interface, responsive layout, and easy navigation to provide a smooth user experience across desktop and mobile devices.",
+      "t": "A. Mahendran Auditor Office: Website",
+      "cat": "Web",
+      "d": "Business website for A. Mahendran Auditor Office, a tax consultancy in Kavindapadi, Erode. Covers GST, ITR, TDS and accounting services, with a due-dates calendar, English and Tamil versions, and WhatsApp enquiry.",
       "tools": [
-        "HTML, CSS, JavaScript, GitHub, Vercel, "
+        "Business Website",
+        "Responsive Design"
       ],
-      "link": "AMSOFFICE.VERCEL.APP",
-      "sample": false
-    }
-  ],
-  "testimonials": [
-    {
-      "q": "The work was completely satisfied and it meets my expectations",
-      "n": "Sri Sai Herbals",
-      "r": "Owner · Logo design project"
+      "sample": false,
+      "img": "https://amsoffice.vercel.app/logo.webp",
+      "note": "",
+      "g": "#2563ff,#0b1220",
+      "link": "https://amsoffice.vercel.app"
     }
   ],
   "wip": [
@@ -40,11 +39,59 @@
       "cat": "Marketing",
       "t": "Digital Marketing Work",
       "d": "Campaign and social media projects are in progress. Case studies coming soon."
+    }
+  ],
+  "testimonials": [
+    {
+      "q": "The work was completely satisfied and it meets my expectations",
+      "n": "Sri Sai Herbals",
+      "r": "Owner · Logo design project",
+      "img": "sri-sai-herbals-logo.webp"
+    }
+  ],
+  "pricing": [
+    {
+      "t": "Digital Marketing",
+      "p": "2,999 / month",
+      "inc": [
+        "Content plan and calendar",
+        "Social media management",
+        "Meta Ads setup",
+        "Performance reporting"
+      ]
     },
     {
-      "cat": "Shopify",
-      "t": "Web Development Work",
-      "d": "Website builds and landing pages are in progress. Live links coming soon."
+      "t": "Video Editing",
+      "p": "299 / reel",
+      "inc": [
+        "Reels and YouTube Shorts",
+        "Captions and subtitles",
+        "Color correction and audio cleanup"
+      ]
+    },
+    {
+      "t": "Graphic Design",
+      "p": "149 / post",
+      "inc": [
+        "Posts, posters and banners",
+        "Logo and basic brand identity",
+        "Thumbnails and flyers"
+      ]
+    },
+    {
+      "t": "Web Development",
+      "p": "2,999 / website",
+      "inc": [
+        "Business and portfolio websites",
+        "Landing pages",
+        "Responsive design and basic SEO"
+      ]
     }
-  ]
+  ],
+  "settings": {
+    "email": "sanjey0508@gmail.com",
+    "whatsapp": "919361381605",
+    "instagram": "https://instagram.com/Sanjuu_CreovX",
+    "linkedin": ""
+  }
 }
