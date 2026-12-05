@@ -1,41 +1,74 @@
+# Pages CMS config (file name in repo root: .pages.yml)
 media:
-  input: media
-  output: /media
+  input: images
+  output: /images
+  categories: [image]
+
 content:
   - name: site
-    label: Website Content
+    label: "Website Content"
     type: file
-    path: content.json
+    path: data/content.json
     format: json
     fields:
       - name: projects
-        label: Projects
+        label: "Projects (Portfolio page)"
         type: object
         list: true
         fields:
-          - { name: t, label: Title, type: string }
-          - { name: cat, label: Category, type: select, options: { values: [Marketing, Video, Design, Web] } }
-          - { name: d, label: Description, type: text }
-          - { name: tools, label: Tags / Tools, type: string, list: true }
-          - { name: img, label: Image, type: image }
-          - { name: link, label: Project link (optional), type: string }
-          - { name: note, label: Note (shown if no link), type: string }
-          - { name: sample, label: Is this a sample project?, type: boolean }
-          - { name: g, label: Gradient colours (if no image), type: string }
-      - name: testimonials
-        label: Testimonials
-        type: object
-        list: true
-        fields:
-          - { name: q, label: Client's words, type: text }
-          - { name: n, label: Client / Brand name, type: string }
-          - { name: r, label: Role · Project, type: string }
-          - { name: img, label: Logo / photo, type: image }
+          - { name: t, label: "Title", type: string, required: true }
+          - name: cat
+            label: "Category"
+            type: select
+            required: true
+            options:
+              values: [Marketing, Video, Design, Web]
+          - { name: d, label: "Description", type: text }
+          - { name: tools, label: "Tags / Tools", type: string, list: true }
+          - { name: img, label: "Cover image (upload)", type: image }
+          - { name: imgUrl, label: "OR image link (only if not uploading)", type: string }
+          - { name: link, label: "Project link (leave empty if none)", type: string }
+          - { name: note, label: "Note when no link (e.g. Client project)", type: string }
+          - { name: sample, label: "Mark as Sample", type: boolean }
+          - { name: g, label: "Fallback gradient (e.g. #15803d,#c9a24b)", type: string }
       - name: wip
-        label: "In-progress cards (delete once real work is added)"
+        label: "In-progress placeholders"
         type: object
         list: true
         fields:
-          - { name: cat, label: Category, type: select, options: { values: [Marketing, Video, Design, web] } }
-          - { name: t, label: Title, type: string }
-          - { name: d, label: Description, type: text }
+          - name: cat
+            label: "Category"
+            type: select
+            options:
+              values: [Marketing, Video, Design, Web]
+          - { name: t, label: "Title", type: string }
+          - { name: d, label: "Description", type: text }
+      - name: testimonials
+        label: "Client Words"
+        type: object
+        list: true
+        fields:
+          - { name: q, label: "Client's words", type: text }
+          - { name: n, label: "Client / Brand name", type: string }
+          - { name: r, label: "Role / Project", type: string }
+          - { name: img, label: "Logo or photo", type: image }
+      - name: pricing
+        label: "Pricing (Services page)"
+        type: object
+        list: true
+        fields:
+          - name: t
+            label: "Service"
+            type: select
+            options:
+              values: [Digital Marketing, Video Editing, Graphic Design, Web Development]
+          - { name: p, label: "Starting price (e.g. 299 / reel)", type: string }
+          - { name: inc, label: "Included items", type: string, list: true }
+      - name: settings
+        label: "Contact & Social"
+        type: object
+        fields:
+          - { name: email, label: "Enquiry email", type: string }
+          - { name: whatsapp, label: "WhatsApp (country code + number, digits only)", type: string }
+          - { name: instagram, label: "Instagram link", type: string }
+          - { name: linkedin, label: "LinkedIn link", type: string }
